@@ -171,8 +171,63 @@ async function collectShopping() {
   } catch (e) { for (const b of cfg.brands) log('naver_shopping', b.id, 'error', 0, e.message); }
 }
 
+/* ---------------- 키워드별 업체 비교 (쇼핑인사이트) ---------------- */
+// '업체명+키워드' 검색어를 조회. 모든 묶음에 일반 키워드(예: 데이베드)를 함께 넣어 묶음 간 척도를 맞춘다.
+async function collectKeywordCompare() {
+  const kc = cfg.keywordCompare;
+  if (!kc?.keywords?.length) return;
+  const own = (cfg.brands.find((b) => b.own) || cfg.brands[0]).id;
+  const id = process.env.NAVER_SHOP_CLIENT_ID || process.env.NAVER_CLIENT_ID;
+  const secret = process.env.NAVER_SHOP_CLIENT_SECRET || process.env.NAVER_CLIENT_SECRET;
+  if (!id || !secret) { log('naver_keyword', own, 'skipped', 0, 'NAVER_SHOP_CLIENT_ID/SECRET 미설정'); return; }
+  const weeks = cfg.shopping?.weeks || 26;
+  const s = new Date(TODAY + 'T00:00:00Z'); s.setUTCDate(s.getUTCDate() - ((s.getUTCDay() + 6) % 7) - 7 * (weeks - 1));
+  const start = s.toISOString().slice(0, 10);
+  const file = path.join(DATA, 'keywords.json');
+  const old = readJson(file, {});
+  const words = Object.fromEntries(cfg.brands.map((b) => [b.id, kc.names?.[b.id] || [b.name]]));
+  const data = {}, errors = [];
+  let withData = 0;
+  for (const cat of Object.keys(kc.categories)) {
+    data[cat] = {};
+    for (const { word } of kc.keywords) {
+      try {
+        const items = cfg.brands.flatMap((b) => words[b.id].map((n) => ({ brand: b.id, kw: n + word })));
+        const brands = {};
+        let generic = null, ref = 0;
+        for (let i = 0; i < items.length; i += 4) {
+          const group = [{ kw: word }, ...items.slice(i, i + 4)];
+          const j = await fetchJson('https://naverapihub.apigw.ntruss.com/shopping/v1/category/keywords', {
+            method: 'POST',
+            headers: { 'X-NCP-APIGW-API-KEY-ID': id, 'X-NCP-APIGW-API-KEY': secret, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ startDate: start, endDate: TODAY, timeUnit: 'week', category: cat, keyword: group.map((x, n) => ({ name: `k${n}`, param: [x.kw] })) }),
+          });
+          const got = group.map(() => ({}));
+          for (const r of j.results || []) got[+r.title.slice(1)] = Object.fromEntries((r.data || []).map((d) => [d.period, d.ratio]));
+          const sum = Object.values(got[0]).reduce((a, x) => a + x, 0);
+          if (!sum) throw new Error(`'${word}' 클릭 데이터가 없어 업체끼리 척도를 맞출 수 없음`);
+          if (!generic) { generic = got[0]; ref = sum; }
+          for (let n = 1; n < group.length; n++) {
+            const o = (brands[group[n].brand] ||= {});
+            for (const [p, v] of Object.entries(got[n])) o[p] = Math.round(((o[p] || 0) + (v * ref) / sum) * 1e6) / 1e6;
+          }
+        }
+        data[cat][word] = { updatedAt: TODAY, generic, brands };
+        withData += Object.values(brands).filter((o) => Object.values(o).some((v) => v > 0)).length;
+      } catch (e) {
+        errors.push(`${kc.categories[cat]} ${word}: ${e.message}`);
+        if (old.data?.[cat]?.[word]) data[cat][word] = old.data[cat][word]; // 실패하면 직전 값 유지(갱신일도 직전 날짜)
+      }
+    }
+  }
+  const total = Object.keys(kc.categories).length * kc.keywords.length;
+  writeJson(file, { updatedAt: kstIso(), startDate: start, endDate: TODAY, categories: kc.categories, keywords: kc.keywords, words, data });
+  log('naver_keyword', own, errors.length === total ? 'error' : 'ok', withData, `키워드×분야 ${total}개 중 ${total - errors.length}개 조회, 클릭 데이터 있는 업체 칸 ${withData}개${errors.length ? ' · 실패: ' + errors.join(' / ') : ''}`);
+}
+
 await collectNaver();
 await collectShopping();
+await collectKeywordCompare();
 
 for (const [m, obj] of Object.entries(monthFiles)) writeJson(path.join(DATA, 'mentions', `${m}.json`), obj);
 writeJson(seenFile, seen);

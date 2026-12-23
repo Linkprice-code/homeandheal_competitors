@@ -5,6 +5,16 @@
   "shopping": { "_설명": "네이버 쇼핑인사이트 키워드 클릭 추이. category=네이버쇼핑 카테고리 코드(50000004=가구/인테리어 전체). anchor=묶음 간 척도를 맞출 기준 브랜드 id. 경쟁사를 넣을 때 매주 클릭이 꾸준한 경쟁사 id 로 정하세요(비어 있으면 홈앤힐).", "category": "50000004", "categoryName": "가구/인테리어 전체", "anchor": "ladygagu", "weeks": 26 },
   "productShopping": { "_설명": "자사(홈앤힐) 제품 키워드별 쇼핑 클릭 추이. 제품명은 '가구 위클리 페스타' 배너 파일 기준. 자유롭게 추가·삭제 가능",
     "keywords": ["홈앤힐데이베드", "홈앤힐매트리스", "홈앤힐루나리", "홈앤힐리버시", "홈앤힐밍고패밀리", "홈앤힐베티", "홈앤힐티폴"] },
+  "keywordCompare": { "_설명": "키워드별 업체 비교. '업체명+키워드'(예: 홈앤힐데이베드) 검색어의 쇼핑 클릭 지수를 업체끼리 비교. 네이버가 일반 키워드 클릭을 업체별로 나눠 주지 않기 때문. category=요약표에 쓸 분야. names=업체명 표기(여러 개면 합산, 없으면 name)",
+    "categories": { "50000004": "가구/인테리어", "50000005": "출산/육아" },
+    "keywords": [
+      { "word": "데이베드", "category": "50000004" },
+      { "word": "패밀리침대", "category": "50000004" },
+      { "word": "저상형침대", "category": "50000004" },
+      { "word": "데이베드아기침대", "category": "50000005" },
+      { "word": "저상형아기침대", "category": "50000005" }
+    ],
+    "names": { "boniae": ["보니애가구", "보니애"] } },
   "brands": [
     { "id": "homenheal", "name": "홈앤힐", "own": true, "query": "홈앤힐", "mustInclude": ["홈앤힐", "homeandheal", "home&heal"], "exclude": [], "needCategory": false, "metaPageIds": ["118066907918465"], "metaKeywords": ["홈앤힐"] },
     { "id": "ladygagu", "name": "레이디가구", "query": "레이디가구", "mustInclude": ["레이디가구"], "exclude": [], "needCategory": false, "metaPageIds": ["484567605221356"], "metaKeywords": ["레이디가구"] },

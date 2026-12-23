@@ -40,10 +40,10 @@ const rangeText = ([a, b]) => (a === b ? a : `${a} ~ ${b}`);
 /* ---------- 로딩 ---------- */
 async function j(path, fb) { try { const r = await fetch(path, { cache: 'no-store' }); if (!r.ok) throw 0; return await r.json(); } catch { return fb; } }
 async function load() {
-  [D.cfg, D.site, D.cov, D.cr, D.notes, D.ts, D.runs, D.shop] = await Promise.all([
+  [D.cfg, D.site, D.cov, D.cr, D.notes, D.ts, D.runs, D.shop, D.kw] = await Promise.all([
     j('data/config.json', { brands: [], media: {} }), j('data/site.json', {}), j('data/coverage.json', { items: [] }),
     j('data/creatives.json', { items: [] }), j('data/notes.json', { items: [] }), j('data/timeseries.json', { days: {} }),
-    j('data/logs/runs.json', []), j('data/shopping.json', null),
+    j('data/logs/runs.json', []), j('data/shopping.json', null), j('data/keywords.json', null),
   ]);
   D.brandName = Object.fromEntries(D.cfg.brands.map((b) => [b.id, b.name]));
   D.brands = D.cfg.brands.map((b) => b.id);
@@ -128,9 +128,10 @@ async function renderOverview() {
     </dl></div>`;
   }).join('');
 
-  $('#tab-overview').innerHTML = `${kpis}${await mentionSection()}${shopWeekly()}${productWeekly()}<h2>경쟁사별 요약 <small>기준일 ${S.ref} · 전일/전주 비교</small></h2><div class="grid">${cards}</div>`;
+  $('#tab-overview').innerHTML = `${kpis}${await mentionSection()}${keywordCompare()}${shopWeekly()}${productWeekly()}<h2>경쟁사별 요약 <small>기준일 ${S.ref} · 전일/전주 비교</small></h2><div class="grid">${cards}</div>`;
   bindMentionSection();
   bindProductSection();
+  bindKeywordSection();
   document.querySelectorAll('.weekly').forEach((t) => { t.parentElement.scrollLeft = t.parentElement.scrollWidth; }); // 좁은 화면에서는 최근 주부터 보이게
 }
 
@@ -320,6 +321,67 @@ function bindProductSection() {
     bindProductSection();
     const t = $('#prodCmp .weekly'); if (t) t.parentElement.scrollLeft = t.parentElement.scrollWidth;
   };
+}
+/* ---------- 키워드별 업체 비교: '업체명+키워드' 검색어의 쇼핑 클릭 지수 ---------- */
+function keywordCompare(n = 8) {
+  const k = D.kw;
+  const title = `<h2>키워드별 업체 비교 <small>네이버쇼핑 클릭 지수 · ‘업체명+키워드’ 검색어 기준 · 최근 ${n}주</small></h2>`;
+  if (!k?.data) return `<div id="kwCmp">${title}<div class="empty">아직 수집 전입니다(미확인). 다음 자동 수집 후 표시됩니다.</div></div>`;
+  const weeks = [];
+  let cur = S.ref;
+  for (let i = 0; i < n; i++) { weeks.unshift(range('week', cur)); cur = addDays(cur, -7); }
+  const today = kstToday();
+  const inData = (w) => w[1] >= k.startDate && w[0] <= k.endDate;
+  const wk = (o) => { const m = {}; for (const [p, v] of Object.entries(o || {})) { const a = range('week', p)[0]; m[a] = (m[a] || 0) + v; } return weeks.map((w) => (inData(w) ? m[w[0]] || 0 : null)); };
+  const sum = (v) => v.reduce((a, x) => a + (x || 0), 0);
+  const f = (x) => (x > 0 && x < 1 ? x.toFixed(2) : x.toFixed(1));
+  const brands = [...S.brands];
+  const kwOf = (word) => k.keywords.find((x) => x.word === word);
+  // 업체별 n주 합계와 순위 (클릭 데이터가 있는 업체만 순위를 매김)
+  const calc = (cat, word) => {
+    const d = k.data[cat]?.[word];
+    if (!d) return null;
+    const rows = brands.map((b) => { const v = wk(d.brands[b]); return { b, v, s: sum(v) }; }).sort((a, b) => b.s - a.s);
+    return { d, rows, top: rows[0]?.s || 0, gs: sum(wk(d.generic)) };
+  };
+  const all = Object.fromEntries(k.keywords.map((x) => [x.word, calc(x.category, x.word)]));
+  const dot = (b) => `<span class="dot" style="--bc:${colorOf(b)}"></span>${esc(D.brandName[b])}${ownTag(b)}`;
+  const matrix = `<div class="scroll card" style="padding:0"><table class="weekly"><thead><tr><th>업체</th>${k.keywords.map((x) => `<th class="num">${esc(x.word)}<div class="note">${esc(k.categories[x.category])}</div></th>`).join('')}</tr></thead><tbody>${brands.map((b) => `<tr class="${D.own.has(b) ? 'ownrow' : ''}"><td>${dot(b)}</td>${k.keywords.map((x) => {
+    const c = all[x.word], i = c ? c.rows.findIndex((r) => r.b === b) : -1;
+    if (i < 0 || !c.rows[i].s) return '<td class="num"><span class="no">–</span></td>';
+    const p = (c.rows[i].s / c.top) * 100;
+    return `<td class="num heat shop" style="--a:${(0.08 + 0.42 * (p / 100)).toFixed(2)}">${i === 0 ? '<b>1위 · 100</b>' : `${i + 1}위 · ${f(p)}`}</td>`;
+  }).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+  if (!kwOf(S.kw)) { S.kw = k.keywords[0].word; S.kwCat = null; }
+  const cat = S.kwCat || kwOf(S.kw).category;
+  const seg = (attr, list, on) => `<span class="seg">${list.map(([v, l]) => `<button data-${attr}="${esc(v)}" class="${v === on ? 'on' : ''}">${esc(l)}</button>`).join('')}</span>`;
+  const md = (s) => `${+s.slice(5, 7)}/${+s.slice(8)}`;
+  const c = calc(cat, S.kw);
+  let detail = '<div class="empty">이 분야에서는 비교할 클릭 데이터를 받지 못했습니다(미확인).</div>';
+  if (c) {
+    const max = Math.max(0, ...c.rows.flatMap((r) => r.v.map((x) => x || 0)));
+    const g = wk(c.d.generic), gm = Math.max(0, ...g.map((x) => x || 0));
+    const cells = (v, m) => v.map((x) => { if (x == null || !m) return '<td class="num"><span class="no">–</span></td>'; const y = (x / m) * 100; return `<td class="num heat shop" style="--a:${(y ? 0.08 + 0.42 * (y / 100) : 0).toFixed(2)}">${y ? f(y) : '<span class="no">0</span>'}</td>`; }).join('');
+    const share = (s) => { const p = c.gs ? (s / c.gs) * 100 : 0; return p ? `${p < 0.01 ? '0.01 미만' : p.toFixed(2)}%` : '–'; };
+    detail = `<div class="scroll card" style="padding:0"><table class="weekly"><thead><tr><th>업체 · 검색어</th>${weeks.map((w) => `<th class="num">${md(w[0])}~${md(w[1])}${inR(today, w) ? '<div class="note">진행 중</div>' : ''}</th>`).join('')}<th class="num">순위</th><th class="num">전체 대비</th></tr></thead><tbody>${c.rows.map((r, i) => `<tr class="${D.own.has(r.b) ? 'ownrow' : ''}"><td>${dot(r.b)}<div class="note">${(k.words[r.b] || []).map((w) => `‘${esc(w + S.kw)}’`).join(' + ')}${r.s ? '' : ' · 클릭 데이터 없음'}</div></td>${cells(r.v, r.s ? max : 0)}<td class="num">${r.s ? `<b>${i + 1}위</b>` : '–'}</td><td class="num">${share(r.s)}</td></tr>`).join('')}</tbody>
+    <tfoot><tr class="total"><td>참고: ‘${esc(S.kw)}’ 전체 추이<div class="note">업체와 다른 척도(자체 최고 주 = 100)</div></td>${cells(g, gm)}<td class="num">–</td><td class="num">100%</td></tr></tfoot></table></div>`;
+  }
+  return `<div id="kwCmp">${title}${matrix}
+  <p class="note">키워드마다 최근 ${n}주 합계가 가장 높은 업체를 100으로 둔 값입니다. 키워드끼리는 비교할 수 없습니다. ‘–’는 검색량이 적어 네이버가 수치를 주지 않는 경우입니다.</p>
+  <div class="wkhead" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px">${seg('kw', k.keywords.map((x) => [x.word, x.word]), S.kw)}${seg('kwcat', Object.entries(k.categories), cat)}</div>${detail}
+  <p class="note">주별 표는 이 키워드에서 가장 높은 업체의 최고 주를 100으로 둔 상대 지수입니다. ‘전체 대비’는 ‘${esc(S.kw)}’ 검색어의 클릭을 100%로 봤을 때의 크기입니다. 네이버는 ‘${esc(S.kw)}’만 검색한 뒤 어느 업체 상품을 클릭했는지는 제공하지 않으므로, 이 표는 업체 이름을 함께 검색한 클릭만 비교합니다.${c ? ` 갱신 ${esc(c.d.updatedAt)}` : ''}</p></div>`;
+}
+function bindKeywordSection() {
+  document.querySelectorAll('#kwCmp [data-kw], #kwCmp [data-kwcat]').forEach((b) => {
+    b.onclick = () => {
+      if (b.dataset.kw) { S.kw = b.dataset.kw; S.kwCat = null; } else S.kwCat = b.dataset.kwcat;
+      $('#kwCmp').outerHTML = keywordCompare();
+      bindKeywordSection();
+      alignHeads($('#kwCmp'));
+      document.querySelectorAll('#kwCmp .weekly').forEach((t) => { t.parentElement.scrollLeft = t.parentElement.scrollWidth; });
+    };
+  });
 }
 /* ---------- 광고 소재 ---------- */
 function crCard(c, r) {
