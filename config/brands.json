@@ -1,0 +1,54 @@
+{
+  "_설명": "모니터링 대상. own=true 는 자사(홈앤힐). 경쟁사는 brands 배열에 같은 형식으로 추가하세요. query=네이버 검색어, mustInclude=결과 제목·본문에 반드시 포함돼야 하는 단어(하나 이상), exclude=제외 단어, needCategory=true 이면 categoryWords 중 하나가 함께 나와야 통과(브랜드명이 일반 단어와 겹칠 때 사용), shoppingKeyword=쇼핑인사이트 검색어(없으면 query). metaPageIds=메타 공식 페이지 ID, metaKeywords=메타 광고 링크 제목에 이 단어가 있으면 그 브랜드 광고로 봄(판매처 광고 포함).",
+  "category": "가구",
+  "categoryWords": ["가구", "침대", "데이베드", "소파", "매트리스", "토퍼", "프레임", "패밀리침대", "인테리어", "식탁", "의자", "책상", "옷장", "서랍장", "신혼", "수납", "집꾸미기", "오늘의집"],
+  "shopping": { "_설명": "네이버 쇼핑인사이트 키워드 클릭 추이. category=네이버쇼핑 카테고리 코드(50000004=가구/인테리어 전체). anchor=묶음 간 척도를 맞출 기준 브랜드 id. 경쟁사를 넣을 때 매주 클릭이 꾸준한 경쟁사 id 로 정하세요(비어 있으면 홈앤힐).", "category": "50000004", "categoryName": "가구/인테리어 전체", "anchor": "ladygagu", "weeks": 26 },
+  "productShopping": { "_설명": "자사(홈앤힐) 제품 키워드별 쇼핑 클릭 추이. 제품명은 '가구 위클리 페스타' 배너 파일 기준. 자유롭게 추가·삭제 가능",
+    "keywords": ["홈앤힐데이베드", "홈앤힐매트리스", "홈앤힐루나리", "홈앤힐리버시", "홈앤힐밍고패밀리", "홈앤힐베티", "홈앤힐티폴"] },
+  "brands": [
+    { "id": "homenheal", "name": "홈앤힐", "own": true, "query": "홈앤힐", "mustInclude": ["홈앤힐", "homeandheal", "home&heal"], "exclude": [], "needCategory": false, "metaPageIds": ["118066907918465"], "metaKeywords": ["홈앤힐"] },
+    { "id": "ladygagu", "name": "레이디가구", "query": "레이디가구", "mustInclude": ["레이디가구"], "exclude": [], "needCategory": false, "metaPageIds": ["484567605221356"], "metaKeywords": ["레이디가구"] },
+    { "id": "inghome", "name": "아이엔지홈", "query": "아이엔지홈", "mustInclude": ["아이엔지홈"], "exclude": [], "needCategory": false, "metaPageIds": ["419998464521168"], "metaKeywords": ["아이엔지홈"] },
+    { "id": "haroworld", "name": "하로월드", "query": "하로월드", "mustInclude": ["하로월드"], "exclude": [], "needCategory": false, "metaPageIds": ["260611851180321"], "metaKeywords": ["하로월드"] },
+    { "id": "furnico", "name": "퍼니코", "query": "퍼니코", "mustInclude": ["퍼니코"], "exclude": ["퍼니코미"], "needCategory": true, "metaPageIds": ["113945306661607"], "metaKeywords": ["퍼니코"] },
+    { "id": "boniae", "name": "보니애가구", "query": "보니애가구", "mustInclude": ["보니애가구"], "exclude": [], "needCategory": false, "metaPageIds": ["378748851995807"], "metaKeywords": ["보니애"] },
+    { "id": "hyudo", "name": "휴도", "query": "휴도", "mustInclude": ["휴도", "hyudo"], "exclude": ["연휴도", "공휴도", "휴도폰"], "needCategory": true, "metaPageIds": [], "metaKeywords": ["hyudo", "휴도 가구"] }
+  ],
+  "media": {
+    "naver_brand_pc": {
+      "platform": "네이버",
+      "label": "브랜드검색 PC",
+      "auto": false
+    },
+    "naver_brand_mo": {
+      "platform": "네이버",
+      "label": "브랜드검색 MO",
+      "auto": false
+    },
+    "naver_powerlink": {
+      "platform": "네이버",
+      "label": "파워링크",
+      "auto": false
+    },
+    "naver_shopping": {
+      "platform": "네이버",
+      "label": "쇼핑검색광고",
+      "auto": false
+    },
+    "naver_gfa": {
+      "platform": "네이버",
+      "label": "GFA",
+      "auto": false
+    },
+    "naver_smartstore": {
+      "platform": "네이버",
+      "label": "스마트스토어·브랜드스토어",
+      "auto": false
+    },
+    "meta_library": {
+      "platform": "메타",
+      "label": "메타 광고(광고 라이브러리)",
+      "auto": true
+    }
+  }
+}
