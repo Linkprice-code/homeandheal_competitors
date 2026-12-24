@@ -415,36 +415,46 @@
   "2026-12-23": {
    "homenheal": {
     "naver_blog_total": 4098,
-    "naver_cafe_total": 1986
+    "naver_cafe_total": 1986,
+    "naver_blog": 4,
+    "sent_neutral": 4
    },
    "ladygagu": {
-    "naver_blog": 5,
-    "sent_neutral": 5,
+    "naver_blog": 39,
+    "sent_neutral": 39,
     "naver_blog_total": 59495,
     "naver_cafe_total": 30004
    },
    "inghome": {
     "naver_blog_total": 9906,
-    "naver_cafe_total": 2159
+    "naver_cafe_total": 2159,
+    "naver_blog": 3,
+    "sent_neutral": 3
    },
    "haroworld": {
     "naver_blog_total": 7690,
-    "naver_cafe_total": 5130
+    "naver_cafe_total": 5130,
+    "naver_blog": 2,
+    "sent_neutral": 2
    },
    "furnico": {
     "naver_blog_total": 2401,
-    "naver_cafe_total": 1476
+    "naver_cafe_total": 1476,
+    "naver_blog": 1,
+    "sent_neutral": 1
    },
    "boniae": {
-    "naver_blog": 17,
-    "sent_ad": 4,
-    "sent_neutral": 13,
+    "naver_blog": 34,
+    "sent_ad": 11,
+    "sent_neutral": 23,
     "naver_blog_total": 12407,
     "naver_cafe_total": 5423
    },
    "hyudo": {
     "naver_blog_total": 5368,
-    "naver_cafe_total": 2375
+    "naver_cafe_total": 2375,
+    "naver_blog": 2,
+    "sent_neutral": 2
    }
   },
   "2026-12-03": {
@@ -723,6 +733,59 @@
    "hyudo": {
     "naver_blog": 1,
     "sent_neutral": 1
+   }
+  },
+  "2026-12-24": {
+   "homenheal": {
+    "naver_blog": 3,
+    "sent_neutral": 12,
+    "naver_blog_total": 4104,
+    "naver_cafe": 9,
+    "naver_cafe_total": 1993
+   },
+   "ladygagu": {
+    "naver_blog": 29,
+    "sent_neutral": 39,
+    "naver_blog_total": 59552,
+    "naver_cafe": 10,
+    "naver_cafe_total": 30020
+   },
+   "inghome": {
+    "naver_blog": 3,
+    "sent_neutral": 3,
+    "sent_positive": 1,
+    "naver_blog_total": 9908,
+    "naver_cafe": 1,
+    "naver_cafe_total": 2164
+   },
+   "haroworld": {
+    "naver_blog": 1,
+    "sent_neutral": 2,
+    "naver_blog_total": 7690,
+    "naver_cafe": 2,
+    "sent_ad": 1,
+    "naver_cafe_total": 5132
+   },
+   "furnico": {
+    "naver_blog": 1,
+    "sent_neutral": 1,
+    "naver_blog_total": 2402,
+    "naver_cafe_total": 1476
+   },
+   "boniae": {
+    "naver_blog": 23,
+    "sent_neutral": 36,
+    "sent_positive": 2,
+    "sent_ad": 3,
+    "naver_blog_total": 12445,
+    "naver_cafe": 18,
+    "naver_cafe_total": 5440
+   },
+   "hyudo": {
+    "naver_blog": 1,
+    "sent_neutral": 1,
+    "naver_blog_total": 5368,
+    "naver_cafe_total": 2376
    }
   }
  }
