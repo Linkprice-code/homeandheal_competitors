@@ -1,5 +1,228 @@
 [
  {
+  "runAt": "2026-12-26T14:15:25.106+09:00",
+  "date": "2026-12-26",
+  "trigger": "schedule",
+  "durationMs": 38805,
+  "summary": {
+   "ok": 23,
+   "skipped": 7,
+   "error": 0
+  },
+  "results": [
+   {
+    "collector": "naver_news",
+    "brand": "homenheal",
+    "status": "skipped",
+    "count": 0,
+    "message": "NAVER_NEWS_CLIENT_ID/SECRET 또는 NAVER_CLIENT_ID/SECRET 미설정"
+   },
+   {
+    "collector": "naver_blog",
+    "brand": "homenheal",
+    "status": "ok",
+    "count": 4,
+    "message": "최근 100건 중 조건 일치 99건"
+   },
+   {
+    "collector": "naver_cafe",
+    "brand": "homenheal",
+    "status": "ok",
+    "count": 0,
+    "message": "최근 100건 중 조건 일치 85건"
+   },
+   {
+    "collector": "naver_news",
+    "brand": "ladygagu",
+    "status": "skipped",
+    "count": 0,
+    "message": "NAVER_NEWS_CLIENT_ID/SECRET 또는 NAVER_CLIENT_ID/SECRET 미설정"
+   },
+   {
+    "collector": "naver_blog",
+    "brand": "ladygagu",
+    "status": "ok",
+    "count": 14,
+    "message": "최근 100건 중 조건 일치 77건"
+   },
+   {
+    "collector": "naver_cafe",
+    "brand": "ladygagu",
+    "status": "ok",
+    "count": 2,
+    "message": "최근 100건 중 조건 일치 72건"
+   },
+   {
+    "collector": "naver_news",
+    "brand": "inghome",
+    "status": "skipped",
+    "count": 0,
+    "message": "NAVER_NEWS_CLIENT_ID/SECRET 또는 NAVER_CLIENT_ID/SECRET 미설정"
+   },
+   {
+    "collector": "naver_blog",
+    "brand": "inghome",
+    "status": "ok",
+    "count": 1,
+    "message": "최근 100건 중 조건 일치 87건"
+   },
+   {
+    "collector": "naver_cafe",
+    "brand": "inghome",
+    "status": "ok",
+    "count": 1,
+    "message": "최근 100건 중 조건 일치 59건"
+   },
+   {
+    "collector": "naver_news",
+    "brand": "haroworld",
+    "status": "skipped",
+    "count": 0,
+    "message": "NAVER_NEWS_CLIENT_ID/SECRET 또는 NAVER_CLIENT_ID/SECRET 미설정"
+   },
+   {
+    "collector": "naver_blog",
+    "brand": "haroworld",
+    "status": "ok",
+    "count": 2,
+    "message": "최근 100건 중 조건 일치 75건"
+   },
+   {
+    "collector": "naver_cafe",
+    "brand": "haroworld",
+    "status": "ok",
+    "count": 1,
+    "message": "최근 100건 중 조건 일치 59건"
+   },
+   {
+    "collector": "naver_news",
+    "brand": "furnico",
+    "status": "skipped",
+    "count": 0,
+    "message": "NAVER_NEWS_CLIENT_ID/SECRET 또는 NAVER_CLIENT_ID/SECRET 미설정"
+   },
+   {
+    "collector": "naver_blog",
+    "brand": "furnico",
+    "status": "ok",
+    "count": 0,
+    "message": "최근 100건 중 조건 일치 90건"
+   },
+   {
+    "collector": "naver_cafe",
+    "brand": "furnico",
+    "status": "ok",
+    "count": 0,
+    "message": "최근 100건 중 조건 일치 90건"
+   },
+   {
+    "collector": "naver_news",
+    "brand": "boniae",
+    "status": "skipped",
+    "count": 0,
+    "message": "NAVER_NEWS_CLIENT_ID/SECRET 또는 NAVER_CLIENT_ID/SECRET 미설정"
+   },
+   {
+    "collector": "naver_blog",
+    "brand": "boniae",
+    "status": "ok",
+    "count": 33,
+    "message": "최근 100건 중 조건 일치 99건"
+   },
+   {
+    "collector": "naver_cafe",
+    "brand": "boniae",
+    "status": "ok",
+    "count": 7,
+    "message": "최근 100건 중 조건 일치 96건"
+   },
+   {
+    "collector": "naver_news",
+    "brand": "hyudo",
+    "status": "skipped",
+    "count": 0,
+    "message": "NAVER_NEWS_CLIENT_ID/SECRET 또는 NAVER_CLIENT_ID/SECRET 미설정"
+   },
+   {
+    "collector": "naver_blog",
+    "brand": "hyudo",
+    "status": "ok",
+    "count": 0,
+    "message": "최근 100건 중 조건 일치 53건"
+   },
+   {
+    "collector": "naver_cafe",
+    "brand": "hyudo",
+    "status": "ok",
+    "count": 0,
+    "message": "최근 100건 중 조건 일치 26건"
+   },
+   {
+    "collector": "naver_shopping",
+    "brand": "homenheal",
+    "status": "ok",
+    "count": 26,
+    "message": "'홈앤힐' 최근 26주 클릭 지수(최고 46.2121)"
+   },
+   {
+    "collector": "naver_shopping",
+    "brand": "ladygagu",
+    "status": "ok",
+    "count": 26,
+    "message": "'레이디가구' 최근 26주 클릭 지수(최고 100)"
+   },
+   {
+    "collector": "naver_shopping",
+    "brand": "inghome",
+    "status": "ok",
+    "count": 26,
+    "message": "'아이엔지홈' 최근 26주 클릭 지수(최고 70.4545)"
+   },
+   {
+    "collector": "naver_shopping",
+    "brand": "haroworld",
+    "status": "ok",
+    "count": 7,
+    "message": "'하로월드' 최근 26주 클릭 지수(최고 4.5454)"
+   },
+   {
+    "collector": "naver_shopping",
+    "brand": "furnico",
+    "status": "ok",
+    "count": 26,
+    "message": "'퍼니코' 최근 26주 클릭 지수(최고 15.1515)"
+   },
+   {
+    "collector": "naver_shopping",
+    "brand": "boniae",
+    "status": "ok",
+    "count": 26,
+    "message": "'보니애가구' 최근 26주 클릭 지수(최고 69.697)"
+   },
+   {
+    "collector": "naver_shopping",
+    "brand": "hyudo",
+    "status": "ok",
+    "count": 26,
+    "message": "'휴도' 최근 26주 클릭 지수(최고 92.4242)"
+   },
+   {
+    "collector": "naver_shopping_product",
+    "brand": "homenheal",
+    "status": "ok",
+    "count": 6,
+    "message": "제품 키워드 7개 중 클릭 데이터 있음 6개"
+   },
+   {
+    "collector": "naver_keyword",
+    "brand": "homenheal",
+    "status": "ok",
+    "count": 25,
+    "message": "키워드×분야 10개 중 9개 조회, 클릭 데이터 있는 업체 칸 25개 · 실패: 출산/육아 저상형침대: '저상형침대' 클릭 데이터가 없어 업체끼리 척도를 맞출 수 없음"
+   }
+  ]
+ },
+ {
   "runAt": "2026-12-25T14:18:02.037+09:00",
   "date": "2026-12-25",
   "trigger": "schedule",
